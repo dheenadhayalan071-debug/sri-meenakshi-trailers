@@ -1,6 +1,6 @@
 {
   "framework": null,
   "installCommand": "",
-  "buildCommand": "mkdir -p dist && cp index.html style.css site.js dist/ && cp -R assets dist/",
+  "buildCommand": "sh scripts/build.sh",
   "outputDirectory": "dist"
 }
