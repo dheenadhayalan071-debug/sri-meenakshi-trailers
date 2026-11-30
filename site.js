@@ -9,6 +9,8 @@ document.querySelectorAll('[data-product]').forEach(link => link.addEventListene
 document.querySelector('#quote').addEventListener('submit', event => {
   event.preventDefault();
   const {product, tractor, job} = Object.fromEntries(new FormData(event.currentTarget));
-  const message = ['Hello Sri Meenakshi Trailers, I would like to enquire about farm equipment.', `Equipment: ${product}`, tractor.trim() && `Tractor: ${tractor.trim()}`, job.trim() && `Job / load / location: ${job.trim()}`].filter(Boolean).join('\n');
+  const tamil = document.documentElement.lang === 'ta';
+  const equipment = event.currentTarget.elements.product.selectedOptions[0].textContent;
+  const message = tamil ? ['வணக்கம் ஸ்ரீ மீனாட்சி டிரைலர்ஸ், கருவி பற்றி விசாரிக்கணும்.', `கருவி: ${equipment}`, tractor.trim() && `டிராக்டர்: ${tractor.trim()}`, job.trim() && `வேலை விவரம்: ${job.trim()}`].filter(Boolean).join('\n') : ['Hello Sri Meenakshi Trailers, I would like to enquire about farm equipment.', `Equipment: ${product}`, tractor.trim() && `Tractor: ${tractor.trim()}`, job.trim() && `Job / load / location: ${job.trim()}`].filter(Boolean).join('\n');
   window.location.assign(`https://wa.me/919043377970?text=${encodeURIComponent(message)}`);
 });

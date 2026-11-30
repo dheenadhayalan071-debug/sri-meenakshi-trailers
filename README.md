@@ -16,3 +16,5 @@ Static website preview. Run `python3 -m http.server 8000 --bind 0.0.0.0` from th
 Use the **Other** preset from the repository root. `vercel.json` runs `sh scripts/build.sh`, which puts `index.html` and its assets directly at the root of `dist`. Deploy the branch containing this site, or merge the site PR before deploying the `main` branch. A Vercel project without a successful deployment does not serve the repository files.
 
 The 31 original workshop photos are grouped in `assets/gallery/` as optimized WebP copies with embedded metadata stripped. The original Drive folder is unchanged.
+
+The root page is Tamil-first (`index.html`); `english.html` is the English version. Tamil typography uses Noto Sans Tamil, self-hosted from Fontsource under the SIL Open Font License.
