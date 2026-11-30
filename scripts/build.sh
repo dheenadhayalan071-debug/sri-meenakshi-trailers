@@ -8,7 +8,7 @@ test -s dist/index.html
 
 # Ship layout styles with each HTML response so stale or failed CSS requests
 # cannot leave the page half-styled after a deployment.
-for page in index.html english.html; do
+for page in ./*.html; do
   awk '
     {
       if ($0 ~ /<link rel="stylesheet" href="style.css">/) {
@@ -19,5 +19,5 @@ for page in index.html english.html; do
         while ((getline line < "tamil.css") > 0) print line
         print "</style>" halves[2]
       } else print
-    }' "$page" > "dist/$page"
+    }' "$page" > "dist/${page##*/}"
 done

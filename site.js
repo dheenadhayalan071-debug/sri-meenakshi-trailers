@@ -4,7 +4,7 @@ filters.forEach(button => button.addEventListener('click', () => {
   filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   cards.forEach(card => { card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter; });
 }));
-document.querySelector('#quote').addEventListener('submit', event => {
+document.querySelector('#quote')?.addEventListener('submit', event => {
   event.preventDefault();
   const {product, tractor, job} = Object.fromEntries(new FormData(event.currentTarget));
   const tamil = document.documentElement.lang === 'ta';
